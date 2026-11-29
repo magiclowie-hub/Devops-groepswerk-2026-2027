@@ -9,5 +9,12 @@ De tools die gaan gebruikt worden zijn:
 - Terraform
 - API
 - Jenkins
+- Monitoring
 
 We gaan met AWS als cloud platform werken. 
+We werken met een Linux-server.
+
+Groepsleden:
+Lowie C.
+Liam
+Bent
