@@ -15,6 +15,4 @@ We gaan met AWS als cloud platform werken.
 We werken met een Linux-server.
 
 Groepsleden:
-Lowie C.
-Liam
-Bent
+Lowie C. - Liam - Bent
