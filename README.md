@@ -3,6 +3,7 @@ In deze github repository wordt er gewerkt aan een cloud fotogallerij aan de han
 We starten dit project met een kanban bord waarin meer informatie te vinden is. 
 We werken voor dit project met drie studenten. Elk van ons werkt aan hun eigen stuk, nadat deze student klaar is met zijn deel, wordt het door de twee andere studenten nog even nagekeken. 
 
+# De tools
 De tools die gaan gebruikt worden zijn: 
 - [Docker](./Docker)
 - [Ansible](./Ansible)
@@ -14,5 +15,5 @@ De tools die gaan gebruikt worden zijn:
 We gaan met [AWS](./AWS) als cloud platform werken. 
 We werken met een Linux-server.
 
-Groepsleden:
+# Groepsleden:
 [Lowie C.](https://github.com/magiclowie-hub) - [Liam](https://github.com/Zanetheboyflux) - [Bent](https://github.com/BentVdE)
