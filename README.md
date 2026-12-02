@@ -15,4 +15,4 @@ We gaan met [AWS](./AWS) als cloud platform werken.
 We werken met een Linux-server.
 
 Groepsleden:
-Lowie C. - Liam - Bent
+[Lowie C.](https://github.com/magiclowie-hub) - [Liam](https://github.com/Zanetheboyflux) - [Bent](https://github.com/BentVdE)
