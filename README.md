@@ -4,12 +4,12 @@ We starten dit project met een kanban bord waarin meer informatie te vinden is.
 We werken voor dit project met drie studenten. Elk van ons werkt aan hun eigen stuk, nadat deze student klaar is met zijn deel, wordt het door de twee andere studenten nog even nagekeken. 
 
 De tools die gaan gebruikt worden zijn: 
-- Docker
-- Ansible
-- Terraform
-- API
-- Jenkins
-- Monitoring
+- [Docker](./Docker)
+- [Ansible](./Ansible)
+- [Terraform](./Terraform)
+- [API](./API)
+- [Jenkins](./Jenkins)
+- [Monitoring](./Monitoring)
 
 We gaan met AWS als cloud platform werken. 
 We werken met een Linux-server.
