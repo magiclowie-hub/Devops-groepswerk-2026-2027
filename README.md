@@ -11,7 +11,7 @@ De tools die gaan gebruikt worden zijn:
 - [Jenkins](./Jenkins)
 - [Monitoring](./Monitoring)
 
-We gaan met AWS als cloud platform werken. 
+We gaan met [AWS](./AWS) als cloud platform werken. 
 We werken met een Linux-server.
 
 Groepsleden:
