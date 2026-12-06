@@ -53,7 +53,6 @@ async function loadPhotos() {
             });
 
             updateSelection();
-            });
 
         } catch (error) {
         status.textContent = "Kan foto's niet ophalen.";
