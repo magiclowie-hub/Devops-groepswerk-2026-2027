@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Fotogalerij</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Cloud Fotogalerij</h1>
+        <p>Bewaar en bekijk jouw foto's in de cloud.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Foto uploaden</h2>
+
+            <form id="uploadForm">
+                <input type="file" id="photoInput" accept="image/*" required>
+                <button type="submit">Uploaden</button>
+            </form>
+
+            <p id="status"></p>
+        </section>
+
+        <section>
+            <h2>Mijn foto's</h2>
+            <div id="gallery"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>DevOps Groepswerk 2026-2027</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
