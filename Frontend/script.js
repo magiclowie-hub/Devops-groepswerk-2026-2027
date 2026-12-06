@@ -4,6 +4,7 @@ const API_URL = "http://localhost:5000/api/photos";
 const uploadForm = document.getElementById("uploadForm");
 const photoInput = document.getElementById("photoInput");
 const gallery = document.getElementById("gallery");
+const deleteSelected = document.getElementById("deleteSelected");
 const status = document.getElementById("status");
 
 // Foto's ophalen
