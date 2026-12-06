@@ -1,0 +1,16 @@
+services:
+  frontend:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile.frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile.api
+    ports:
+      - "5000:5000"
