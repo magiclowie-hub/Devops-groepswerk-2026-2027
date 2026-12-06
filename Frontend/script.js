@@ -4,6 +4,7 @@ const API_URL = "http://localhost:5000/api/photos";
 const uploadForm = document.getElementById("uploadForm");
 const photoInput = document.getElementById("photoInput");
 const gallery = document.getElementById("gallery");
+const deleteSelected = document.getElementById("deleteSelected");
 const status = document.getElementById("status");
 
 // Foto's ophalen
@@ -38,14 +39,26 @@ async function loadPhotos() {
                 deletePhoto(photo.id);
             });
 
-            card.append(image, name, button);
-            gallery.appendChild(card);
-        });
+            const checkbox = document.createElement("input");
 
-    } catch (error) {
+            checkbox.type = "checkbox";
+            checkbox.className = "photo-checkbox";
+            checkbox.value = photo.id;
+            checkbox.setAttribute("aria-label", `Selecteer ${photo.name}`);
+
+            checkbox.addEventListener("change", updateSelection);
+
+            card.append(checkbox, image, name, button);
+            gallery.appendChild(card);
+            });
+
+            updateSelection();
+            });
+
+        } catch (error) {
         status.textContent = "Kan foto's niet ophalen.";
+        }
     }
-}
 
 // Foto uploaden
 
@@ -125,6 +138,69 @@ async function deletePhoto(id) {
         status.textContent = "Verwijderen mislukt.";
     }
 }
+
+
+// Geselecteerde foto's ophalen
+function getSelectedPhotos() {
+    return Array.from(
+        document.querySelectorAll(".photo-checkbox:checked")
+    ).map(checkbox => checkbox.value);
+}
+
+// Selectie bijwerken
+function updateSelection() {
+    const selected = getSelectedPhotos().length;
+
+    deleteSelected.disabled = selected === 0;
+
+    deleteSelected.textContent =
+        `Selectie verwijderen (${selected})`;
+}
+
+// Geselecteerde foto's verwijderen
+deleteSelected.addEventListener("click", async () => {
+    const ids = getSelectedPhotos();
+
+    if (ids.length === 0) {
+        return;
+    }
+
+    if (!confirm(`Wil je ${ids.length} foto(s) verwijderen?`)) {
+        return;
+    }
+
+    deleteSelected.disabled = true;
+
+    let deleted = 0;
+    let failed = 0;
+
+    for (const id of ids) {
+        try {
+            const response = await fetch(
+                `${API_URL}/${encodeURIComponent(id)}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            if (response.ok) {
+                deleted++;
+            } else {
+                failed++;
+            }
+
+        } catch (error) {
+            failed++;
+        }
+    }
+
+    await loadPhotos();
+    updateSelection();
+
+    status.textContent =
+        `${deleted} foto(s) verwijderd, ${failed} mislukt.`;
+});
+
 
 // Foto's laden wanneer de website opent
 loadPhotos();

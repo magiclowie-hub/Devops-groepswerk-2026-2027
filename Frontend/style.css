@@ -85,3 +85,22 @@ footer {
     padding: 20px;
     color: #666;
 }
+.gallery-actions {
+    margin-bottom: 20px;
+}
+
+.photo-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.photo-card:has(.photo-checkbox:checked) {
+    outline: 3px solid #2563eb;
+}
