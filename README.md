@@ -1,21 +1,49 @@
-# Devops-groepswerk-2026-2027
-In deze github repository wordt er gewerkt aan een cloud fotogallerij aan de hand van devops. 
+# DevOps Groepswerk 2026-2027
 
-We starten dit project met een [kanban bord](https://github.com/users/magiclowie-hub/projects/1/views/1) waarin meer informatie te vinden is. 
+## Cloud Fotogalerij
 
-We werken voor dit project met drie studenten. Elk van ons werkt aan hun eigen stuk, nadat deze student klaar is met zijn deel, wordt het door de twee andere studenten nog even nagekeken. 
+Voor ons DevOps-project ontwikkelen we een cloudfotogalerij waarmee gebruikers foto's kunnen uploaden, bekijken, verwijderen en bewaren in de cloud.
 
-# De tools
-De tools die gaan gebruikt worden zijn: 
-- [Docker](./Docker)
-- [Ansible](./Ansible)
-- [Terraform](./Terraform)
-- [API](./API)
-- [Jenkins](./Jenkins)
-- [Monitoring](./Monitoring)
+Het doel van dit project is om verschillende DevOps-tools te combineren en het aanmaken, configureren, deployen en monitoren van onze applicatie te automatiseren.
 
-We gaan met [AWS](./AWS) als cloud platform werken. 
-We werken met een Linux-server.
+## Projectstructuur
 
-# Groepsleden:
-[Lowie C.](https://github.com/magiclowie-hub) - [Liam](https://github.com/Zanetheboyflux) - [Bent](https://github.com/BentVdE)
+| Map | Beschrijving |
+|---|---|
+| `Frontend/` | Gebruikersinterface van de fotogalerij. |
+| `API/` | Python-backend voor het verwerken van aanvragen. |
+| `Docker/` | Containerisatie van de frontend en API. |
+| `AWS/` | Cloudomgeving en clouddiensten. |
+| `Terraform/` | Automatisch aanmaken van infrastructuur. |
+| `Ansible/` | Automatisch configureren van servers. |
+| `Jenkins/` | Automatiseren van CI/CD. |
+| `Monitoring/` | Monitoren van de infrastructuur en applicatie. |
+
+## Technologieën
+
+- HTML, CSS en JavaScript
+- Python en Flask
+- Docker en Docker Compose
+- Nginx
+- AWS
+- Terraform
+- Ansible
+- Jenkins
+- Git en GitHub
+
+## Lokaal testen
+
+De frontend en API kunnen lokaal gestart worden met Docker Compose.
+
+```bash
+cd Docker
+docker compose up --build -d
+```
+
+- Frontend: http://localhost:8080
+- API: http://localhost:5000
+- Health check: http://localhost:5000/health
+
+## Projectstatus
+
+Het project is momenteel in ontwikkeling. De eerste fase bestaat uit het lokaal werkend krijgen van de frontend en API met Docker. Daarna wordt de applicatie verder geïntegreerd met AWS en de overige DevOps-tools.
