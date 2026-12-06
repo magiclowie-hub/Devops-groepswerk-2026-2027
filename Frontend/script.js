@@ -48,37 +48,56 @@ async function loadPhotos() {
 }
 
 // Foto uploaden
+
+// Meerdere foto's uploaden
 uploadForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    const file = photoInput.files[0];
+    const files = Array.from(photoInput.files);
 
-    if (!file) {
+    if (files.length === 0) {
         return;
     }
 
-    const formData = new FormData();
-    formData.append("photo", file);
+    const button = uploadForm.querySelector("button");
+    button.disabled = true;
 
-    try {
-        const response = await fetch(API_URL, {
-            method: "POST",
-            body: formData
-        });
+    let uploaded = 0;
+    let failed = 0;
 
-        if (!response.ok) {
-            throw new Error("Upload mislukt");
+    for (const file of files) {
+        const formData = new FormData();
+        formData.append("photo", file);
+
+        status.textContent =
+            `Foto ${uploaded + failed + 1} van ${files.length} uploaden...`;
+
+        try {
+            const response = await fetch(API_URL, {
+                method: "POST",
+                body: formData
+            });
+
+            if (!response.ok) {
+                throw new Error("Upload mislukt");
+            }
+
+            uploaded++;
+
+        } catch (error) {
+            failed++;
         }
-
-        status.textContent = "Foto succesvol geüpload!";
-        uploadForm.reset();
-
-        await loadPhotos();
-
-    } catch (error) {
-        status.textContent = "Upload mislukt.";
     }
+
+    uploadForm.reset();
+    await loadPhotos();
+
+    status.textContent =
+        `${uploaded} foto(s) geüpload, ${failed} mislukt.`;
+
+    button.disabled = false;
 });
+
 
 // Foto verwijderen
 async function deletePhoto(id) {
