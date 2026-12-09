@@ -6,7 +6,7 @@ from werkzeug.utils import secure_filename
 from uuid import uuid4
 
 app = Flask(__name__)
-CORS(app, origins=["http://localhost:8080"])
+CORS(app)
 
 UPLOAD_FOLDER = Path(__file__).parent / "uploads"
 UPLOAD_FOLDER.mkdir(exist_ok=True)
