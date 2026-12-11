@@ -13,6 +13,6 @@
 
 - name: Add current user to docker group
   user:
-    name: "{{ ansible_user }}"
+    name: "{{ ansible_env.USER }}"
     groups: docker
     append: yes
