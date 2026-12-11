@@ -1,5 +1,5 @@
 
-const API_URL = "http://${window.location.hostname}:5000/api/photos";
+const API_URL = "http://" + window.location.hostname + ":5000/api/photos";
 
 const uploadForm = document.getElementById("uploadForm");
 const photoInput = document.getElementById("photoInput");
