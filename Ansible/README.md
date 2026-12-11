@@ -10,3 +10,14 @@ sudo apt install ansible
 ```
 ansible --version 
 ```
+## uitvoeren van site.yml 
+```
+ansible-playbook site.yml -K
+```
+
+### wat gebeurt er? 
+- Linux updates
+- Docker installatie
+- Docker service starten
+- Docker gebruiker configureren
+- Docker Compose installatie
