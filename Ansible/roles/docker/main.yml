@@ -3,9 +3,15 @@
   apt:
     name: docker.io
     state: present
+
 - name: Start Docker
   service:
     name: docker
     state: started
     enabled: true
 
+- name: Add current user to docker group
+  user:
+    name: "{{ ansible_user }}"
+    groups: docker
+    append: yes
