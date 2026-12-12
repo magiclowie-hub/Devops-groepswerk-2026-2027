@@ -14,8 +14,9 @@ git switch -c voorbeeld
 
 ## Wisselen van branch
 ```
-git switch voorbeeld 
+git switch <voorbeeld> 
 ```
+verander <voorbeeld> met de correcte branch naam
 
 ## laatste wijzigingen GitHub ophalen 
 ```
