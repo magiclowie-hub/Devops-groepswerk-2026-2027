@@ -1,0 +1,7 @@
+---
+- hosts: dockerhosts
+  become: true
+
+  roles:
+    - updates
+    - docker
