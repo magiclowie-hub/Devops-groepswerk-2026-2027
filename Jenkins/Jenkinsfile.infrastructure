@@ -1,0 +1,76 @@
+pipeline {
+    agent any
+
+    options {
+        disableConcurrentBuilds()
+        skipDefaultCheckout()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Terraform Init') {
+            steps {
+                dir('Terraform') {
+                    sh 'terraform init'
+                }
+            }
+        }
+
+        stage('Terraform Validate') {
+            steps {
+                dir('Terraform') {
+                    sh 'terraform validate'
+                }
+            }
+        }
+
+        stage('Terraform Plan') {
+            steps {
+                dir('Terraform') {
+                    sh 'terraform plan -out=tfplan'
+                }
+            }
+        }
+
+        stage('Approval') {
+            steps {
+                input message: 'Apply AWS infrastructure?'
+            }
+        }
+
+        stage('Terraform Apply') {
+            steps {
+                dir('Terraform') {
+                    sh 'terraform apply tfplan'
+                }
+            }
+        }
+
+        stage('Ansible') {
+            steps {
+                echo 'Ansible integration pending'
+            }
+        }
+    }
+
+    post {
+        always {
+            dir('Terraform') {
+                sh 'rm -f tfplan'
+            }
+        }
+
+        success {
+            echo 'Infrastructure pipeline successful'
+        }
+
+        failure {
+            echo 'Infrastructure pipeline failed'
+        }
+    }
+}

@@ -1,0 +1,60 @@
+pipeline {
+    agent any
+
+    options {
+        disableConcurrentBuilds()
+        skipDefaultCheckout()
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Validate Docker Compose') {
+            steps {
+                dir('Docker') {
+                    sh 'docker compose config --quiet'
+                }
+            }
+        }
+
+        stage('Build') {
+            steps {
+                dir('Docker') {
+                    sh 'docker compose build'
+                }
+            }
+        }
+
+        stage('Test') {
+            steps {
+                echo 'Application tests pending'
+            }
+        }
+
+        stage('Deploy to AWS') {
+            when {
+                expression {
+                    return false
+                }
+            }
+
+            steps {
+                echo 'AWS deployment pending'
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build pipeline successful'
+        }
+
+        failure {
+            echo 'Build pipeline failed'
+        }
+    }
+}
