@@ -12,7 +12,6 @@
   git:
     repo: https://github.com/magiclowie-hub/Devops-groepswerk-2026-2027.git
     dest: "/home/{{ ansible_env.HOME }}/Devops-groepswerk-2026-2027"
-    version: Liam
 
 - name: Start Cloudgallery
   command:
