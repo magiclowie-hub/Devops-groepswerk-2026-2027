@@ -1,3 +1,6 @@
+include:
+  - ../Monitoring/compose.yaml
+
 services:
   frontend:
     build:
