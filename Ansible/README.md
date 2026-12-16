@@ -10,6 +10,17 @@ sudo apt install ansible
 ```
 ansible --version 
 ```
+
+## aanmaken nieuwe ansible gebruiker 
+```
+sudo adduser ansible
+```
+
+## nieuwe gebruiker sudo rechten geven 
+```
+sudo usermod -aG sudo ansible
+```
+
 ## uitvoeren van site.yml 
 ```
 ansible-playbook site.yml -K
