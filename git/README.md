@@ -2,6 +2,11 @@
 
 Hier staat de uitleg hoe wij werken met Git. 
 
+## clone repository van github naar gebruiker 
+```
+git clone git@github.com:magiclowie-hub/Devops-groepswerk-2026-2027.git
+```
+
 ## Ga naar de repository 
 ```
 cd ~/Devops-groepswerk-2026-2027
