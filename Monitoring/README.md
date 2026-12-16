@@ -223,27 +223,9 @@ Voer deze commando's uit vanuit de map `Docker/`.
 | `sudo docker compose restart grafana` | Grafana herstarten. |
 | `sudo docker volume ls` | Opslagvolumes bekijken. |
 
-## 12. Beveiliging
 
-- Verander het standaardwachtwoord van Grafana.
-- Gebruik geen wachtwoorden rechtstreeks in GitHub.
-- Houd Prometheus en cAdvisor op het interne Docker-netwerk.
-- cAdvisor heeft uitgebreide rechten nodig om informatie
-  over de Docker-host en containers te verzamelen.
-- Gebruik deze configuratie voorlopig alleen op een
-  vertrouwd lokaal netwerk.
 
 > [!WARNING]
 > Gebruik `docker compose down -v` niet wanneer je de foto's,
 > dashboards en monitoringgegevens wilt behouden.
 > Dit commando verwijdert ook de opslagvolumes.
-
-## 13. Toekomstige uitbreidingen
-
-- Automatische configuratie van Grafana via provisioning.
-- Automatisch laden van monitoringdashboards.
-- Monitoring van de beschikbaarheid van de fotogalerij.
-- Monitoring van API-verzoeken en foutmeldingen.
-- Waarschuwingen bij hoog CPU- of RAM-gebruik.
-- Integratie met AWS.
-- Integratie met Jenkins en automatische deployment.
