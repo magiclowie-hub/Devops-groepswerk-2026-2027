@@ -1,0 +1,104 @@
+name: Docker & Ansible Automation
+
+on:
+  push:
+    branches:
+      - '**'
+
+  pull_request:
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  automation:
+    name: Install, Build and Test
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 30
+
+    steps:
+      # 1. Repository downloaden
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # 2. Ansible installeren
+      - name: Install Ansible
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ansible
+
+      # 3. Ansible controleren
+      - name: Check Ansible version
+        run: ansible --version
+
+      # 4. Ansible syntax controleren
+      - name: Validate Ansible Playbook
+        working-directory: ./Ansible
+        run: ansible-playbook site.yml --syntax-check
+
+      # 5. Ansible uitvoeren 
+      - name: Run Ansible Playbook
+        working-directory: ./Ansible
+        run: |
+          ansible-playbook -i 'localhost,' \
+            -c local site.yml --become
+
+      # 6. Docker controleren
+      - name: Verify Docker installation
+        run: |
+          docker --version
+          docker compose version
+          sudo systemctl is-active docker
+
+      # 7. Docker Compose controleren
+      - name: Validate Docker Compose
+        working-directory: ./Docker
+        run: docker compose -f compose.yaml config -q
+
+      # 8. Cloud Gallery bouwen
+      - name: Build Cloud Gallery
+        working-directory: ./Docker
+        run: docker compose -f compose.yaml build
+
+      # 9. Cloud Gallery starten
+      - name: Start Cloud Gallery
+        working-directory: ./Docker
+        run: docker compose -f compose.yaml up -d
+
+      # 10. Containers controleren
+      - name: Check running containers
+        working-directory: ./Docker
+        run: docker compose -f compose.yaml ps
+
+      # 11. Frontend testen
+      - name: Test frontend
+        run: |
+          curl --fail \
+            --retry 10 \
+            --retry-delay 3 \
+            --retry-connrefused \
+            http://localhost:8080
+
+      # 12. API testen
+      - name: Test API
+        run: |
+          curl --fail \
+            --retry 10 \
+            --retry-delay 3 \
+            --retry-connrefused \
+            http://localhost:5000
+
+      # 13. Logs verzamelen
+      - name: Show Docker logs
+        if: always()
+        working-directory: ./Docker
+        run: docker compose -f compose.yaml logs --tail=100
+
+      # 14. Testomgeving opruimen
+      - name: Stop containers
+        if: always()
+        working-directory: ./Docker
+        run: docker compose -f compose.yaml down
