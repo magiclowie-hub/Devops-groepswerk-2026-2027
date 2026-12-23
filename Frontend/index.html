@@ -30,6 +30,24 @@
     <h2>Mijn foto's</h2>
 
     <div class="gallery-actions">
+        <label>
+            Zoek op naam
+            <input type="search" id="searchInput" placeholder="Bijvoorbeeld vakantie">
+        </label>
+        <label>
+            Upload datum
+            <input type="date" id="dateInput">
+        </label>
+        <button id="clearDate" type="button" class="secondary-button">Datum wissen</button>
+        <label>
+            Sorteren
+            <select id="sortSelect">
+                <option value="newest">Nieuwste eerst</option>
+                <option value="oldest">Oudste eerst</option>
+                <option value="name-asc">Naam A-Z</option>
+                <option value="name-desc">Naam Z-A</option>
+            </select>
+        </label>
         <button id="deleteSelected" class="delete-button" disabled>
             Selectie verwijderen (0)
         </button>
@@ -38,6 +56,11 @@
     <div id="gallery"></div>
 </section>
     </main>
+
+    <div id="lightbox" class="lightbox" hidden>
+        <button id="closeLightbox" class="lightbox-close" type="button" aria-label="Sluiten">&times;</button>
+        <img id="lightboxImage" alt="">
+    </div>
 
     <footer>
         <p>DevOps Groepswerk 2026-2027</p>

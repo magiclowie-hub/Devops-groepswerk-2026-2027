@@ -143,8 +143,13 @@ sudo docker ps
 |---|---|
 | Fotogalerij | http://localhost:8080 |
 | Python API | http://localhost:5000 |
-| Health check | http://localhost:5000/health |
+| Gezondheidscontrole | http://localhost:5000/health |
 | Foto-overzicht | http://localhost:5000/api/photos |
+
+De fotolijst ondersteunt gecombineerde queryparameters, zoals
+`/api/photos?search=vakantie&date=2026-12-23&sort=newest`.
+Het downloadendpoint is `/api/photos/<filename>/download` en geeft de oorspronkelijke
+bestandsnaam van de afbeelding terug.
 
 Localhost is voor op 1 apparaat als je van een ander apparaat komt moet je dit aanpassen naar het ip van het correcte apperaat.
 
@@ -159,7 +164,7 @@ Controleer het IP-adres van de Linux-server:
 hostname -I
 ```
 
-Open op een andere computer binnen hetzelfde netwerk:
+Open de applicatie op een andere computer binnen hetzelfde netwerk:
 
 ```text
 http://IP-ADRES:8080
@@ -254,7 +259,7 @@ sudo docker compose up -d
 | `sudo docker compose ps` | Projectcontainers bekijken |
 | `sudo docker ps` | Alle actieve containers bekijken |
 | `sudo docker ps -a` | Alle containers bekijken |
-| `sudo docker compose logs -f` | Live logs bekijken |
+| `sudo docker compose logs -f` | Live logboeken bekijken |
 | `sudo docker compose logs api` | API-logs bekijken |
 | `sudo docker compose logs frontend` | Frontend-logs bekijken |
 | `sudo docker volume ls` | Volumes bekijken |
@@ -293,7 +298,7 @@ Overschakelen naar een specifieke release:
 git switch --detach v1.2
 ```
 
-Overschakelen naar de main-branch:
+Overschakelen naar de hoofdbranch:
 
 ```bash
 git switch main
