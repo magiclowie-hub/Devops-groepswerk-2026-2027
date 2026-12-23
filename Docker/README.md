@@ -118,6 +118,10 @@ cd Docker
 sudo docker compose up --build -d
 ```
 
+Gebruik na wijzigingen altijd `--build`, zodat de nieuwe frontend- en API-code
+in de Docker-images wordt opgenomen. Vernieuw daarna de browser volledig met
+`Ctrl + Shift + R`.
+
 Op Windows en macOS kan `sudo` weggelaten worden.
 
 Bij de eerste installatie worden de benodigde Docker-images

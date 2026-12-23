@@ -21,6 +21,29 @@ function formatDate(date) {
     }).format(new Date(`${date}T00:00:00`));
 }
 
+function filterAndSortPhotos(photos) {
+    const search = searchInput.value.trim().toLocaleLowerCase("nl-BE");
+    const selectedDate = dateInput.value;
+    const sort = sortSelect.value;
+
+    const filteredPhotos = photos.filter(photo => {
+        const matchesName = !search || photo.name.toLocaleLowerCase("nl-BE").includes(search);
+        const matchesDate = !selectedDate || photo.date === selectedDate;
+        return matchesName && matchesDate;
+    });
+
+    return filteredPhotos.sort((first, second) => {
+        if (sort === "name-asc" || sort === "name-desc") {
+            const result = first.name.localeCompare(second.name, "nl-BE", { sensitivity: "base" });
+            return sort === "name-asc" ? result : -result;
+        }
+
+        const firstTime = new Date(first.uploadedAt || 0).getTime();
+        const secondTime = new Date(second.uploadedAt || 0).getTime();
+        return sort === "oldest" ? firstTime - secondTime : secondTime - firstTime;
+    });
+}
+
 async function loadPhotos() {
     const params = new URLSearchParams({ sort: sortSelect.value });
     if (searchInput.value.trim()) params.set("search", searchInput.value.trim());
@@ -30,11 +53,11 @@ async function loadPhotos() {
         const response = await fetch(`${API_URL}?${params}`);
         if (!response.ok) throw new Error("Ophalen mislukt");
 
-        const photos = await response.json();
+        const photos = filterAndSortPhotos(await response.json());
         gallery.innerHTML = "";
 
         if (photos.length === 0) {
-            gallery.innerHTML = '<p class="empty-state">Geen foto's gevonden.</p>';
+            gallery.innerHTML = "<p class=\"empty-state\">Geen foto's gevonden.</p>";
             updateSelection();
             return;
         }
