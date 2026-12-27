@@ -26,25 +26,28 @@ Zet AWS-sleutels of andere geheimen nooit in Terraform-bestanden of op GitHub.
 Open `main.tf` en controleer de `cidr_blocks`-waarde in de security group:
 
 ```hcl
-cidr_blocks = ["JULLEN.PUBLIEKE.IP/32"]
+cidr_blocks = ["JULLIE.PUBLIEKE.IP/32"]
 ```
 
 Vervang dit door het volledige publieke IPv4-adres van de testgebruiker, gevolgd door /32. Een lokaal adres zoals 192.168.x.x werkt hiervoor niet. Als het publieke IP-adres verandert, moet deze waarde worden bijgewerkt.
 
 De container luistert op poort 80. Docker Compose publiceert die op hostpoort 8080, dus de webapp wordt normaal bereikbaar op:
+```hcl
 http://<EC2-public-ip>:8080
+```
 
 ## Infrastructuur aanmaken
 Voer deze opdrachten uit vanuit de map /Terraform:
+```hcl
 terraform init
 terraform fmt
 terraform validate
 terraform plan
+```
 
 Controleer in de uitvoer van terraform plan welke resources Terraform wil aanmaken of wijzigen. Laat een teamgenoot het plan nakijken.
 
-Als jullie akkoord zijn met het plan, maak je de infrastructuur aan met:
-terraform apply
+Als jullie akkoord zijn met het plan, maak je de infrastructuur aan met `terraform apply`.
 
 Terraform vraagt om bevestiging. Controleer het voorgestelde plan opnieuw voordat je yes invoert. EC2 en andere AWS-resources kunnen kosten veroorzaken.
 
