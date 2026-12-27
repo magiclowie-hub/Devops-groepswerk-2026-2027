@@ -1,6 +1,26 @@
+# AWSCC beheert S3 via AWS Cloud Control API.
+terraform {
+  required_providers {
+    awscc = {
+      source  = "hashicorp/awscc"
+      version = "~> 1.0"
+    }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.0"
+    }
+  }
+}
+
 provider "aws" {
   region = var.aws_region
 }
+
+provider "aws" {
+  region=var.aws_region
+}
+
+data "aws_caller_identity" "current" {}
 
 data "aws_availability_zones" "available" {
   state = "available"
@@ -86,7 +106,7 @@ resource "aws_security_group" "ec2" {
     to_port     = 8080
     protocol    = "tcp"
     # Publiek IP van de persoon die de live demo wilt doen, pas dit aan voor de demo of voor het testen
-    cidr_blocks = ["109.132.0.224/32"]
+    cidr_blocks = ["84.192.218.183/32"]
   }
 
   tags = {
@@ -100,7 +120,7 @@ resource "aws_instance" "app" {
   subnet_id                   = aws_subnet.public.id
   vpc_security_group_ids      = [aws_security_group.ec2.id]
   associate_public_ip_address = true
-  iam_instance_profile        = data.aws_iam_instance_profile.ec2.name
+  iam_instance_profile        = "LabInstanceProfile"
 
   root_block_device {
     encrypted = true
@@ -115,42 +135,43 @@ resource "aws_instance" "app" {
   }
 }
 
-resource "aws_s3_bucket" "photos" {
-  bucket_prefix = "devops-groep-fotos-"
+# De suffix blijft gelijk zolang deze Terraform-state bestaat.
+resource "random_id" "bucket_suffix" {
+  byte_length = 4
+}
 
-  tags = {
-    Name = "devops-groep-fotos"
+locals {
+  photo_bucket_name = "devops-groep-fotos-${data.aws_caller_identity.current.account_id}-${random_id.bucket_suffix.hex}"
+}
+
+# S3: AWSCC vermijdt de geblokkeerde GetBucketObjectLockConfiguration-read
+# van de standaard AWS-provider in deze VocLabs-omgeving.
+resource "awscc_s3_bucket" "photos" {
+  bucket_name = local.photo_bucket_name
+
+  public_access_block_configuration = {
+    block_public_acls       = true
+    block_public_policy     = true
+    ignore_public_acls      = true
+    restrict_public_buckets = true
   }
-}
 
-resource "aws_s3_bucket_public_access_block" "photos" {
-  bucket                  = aws_s3_bucket.photos.id
-  block_public_acls       = true
-  block_public_policy     = true
-  ignore_public_acls      = true
-  restrict_public_buckets = true
-}
-
-resource "aws_s3_bucket_server_side_encryption_configuration" "photos" {
-  bucket = aws_s3_bucket.photos.id
-
-  rule {
-    apply_server_side_encryption_by_default {
-      sse_algorithm = "AES256"
-    }
+  bucket_encryption = {
+    server_side_encryption_configuration = [{
+      server_side_encryption_by_default = {
+        sse_algorithm = "AES256"
+      }
+    }]
   }
-}
 
-data "aws_iam_role" "ec2" {
-  name = "LabRole" 
-}
-
-data "aws_iam_instance_profile" "ec2" {
-  name = "LabInstanceProfile"
+  tags = [{
+    key   = "Name"
+    value = "devops-groep-fotos"
+  }]
 }
 
 output "photo_bucket_name" {
-  value = aws_s3_bucket.photos.bucket
+  value = awscc_s3_bucket.photos.bucket_name
 }
 
 output "ec2_public_ip" {
