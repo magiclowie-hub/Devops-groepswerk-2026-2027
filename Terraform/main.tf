@@ -142,7 +142,7 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "photos" {
 }
 
 resource "aws_iam_role" "ec2" {
-  name = "devops-groep-ec2-role"
+  name = "LabRole"
 
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
