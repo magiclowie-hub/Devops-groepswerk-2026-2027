@@ -100,7 +100,7 @@ resource "aws_instance" "app" {
   subnet_id                   = aws_subnet.public.id
   vpc_security_group_ids      = [aws_security_group.ec2.id]
   associate_public_ip_address = true
-  iam_instance_profile        = aws_iam_instance_profile.ec2.name
+  iam_instance_profile        = data.aws_iam_instance_profile.ec2.name
 
   root_block_device {
     encrypted = true
@@ -141,49 +141,12 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "photos" {
   }
 }
 
-resource "aws_iam_role" "ec2" {
-  name = "LabRole"
-
-  assume_role_policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Effect = "Allow"
-      Principal = {
-        Service = "ec2.amazonaws.com"
-      }
-      Action = "sts:AssumeRole"
-    }]
-  })
+data "aws_iam_role" "ec2" {
+  name = "LabRole" 
 }
 
-resource "aws_iam_instance_profile" "ec2" {
-  name = "devops-groep-ec2-profile"
-  role = aws_iam_role.ec2.name
-}
-
-resource "aws_iam_role_policy" "photos" {
-  name = "devops-groep-photos-access"
-  role = aws_iam_role.ec2.id
-
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [
-      {
-        Effect   = "Allow"
-        Action   = ["s3:ListBucket"]
-        Resource = aws_s3_bucket.photos.arn
-      },
-      {
-        Effect = "Allow"
-        Action = [
-          "s3:GetObject",
-          "s3:PutObject",
-          "s3:DeleteObject"
-        ]
-        Resource = "${aws_s3_bucket.photos.arn}/*"
-      }
-    ]
-  })
+data "aws_iam_instance_profile" "ec2" {
+  name = "LabInstanceProfile"
 }
 
 output "photo_bucket_name" {
