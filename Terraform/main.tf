@@ -1,18 +1,5 @@
-# AWSCC beheert S3 via AWS Cloud Control API.
-terraform {
-  required_providers {
-    awscc = {
-      source  = "hashicorp/awscc"
-      version = "~> 1.0"
-    }
-    random = {
-      source  = "hashicorp/random"
-      version = "~> 3.0"
-    }
-  }
-}
 
-provider "aws" {
+provider "awscc" {
   region = var.aws_region
 }
 
