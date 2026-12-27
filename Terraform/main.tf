@@ -93,7 +93,7 @@ resource "aws_security_group" "ec2" {
     to_port     = 8080
     protocol    = "tcp"
     # Publiek IP van de persoon die de live demo wilt doen, pas dit aan voor de demo of voor het testen
-    cidr_blocks = ["84.192.218.183/32"]
+    cidr_blocks = ["54.90.232.141/32"]
   }
 
   tags = {
